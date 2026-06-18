@@ -19,7 +19,9 @@ export const getInterviewFlowByPosition = async (req: Request, res: Response) =>
     try {
         const positionId = parseInt(req.params.id);
         const interviewFlow = await getInterviewFlowByPositionService(positionId);
-        res.status(200).json({ interviewFlow });
+        // The service already returns { positionName, interviewFlow }; return it as-is
+        // (previously it was wrapped again, producing a double-nested interviewFlow).
+        res.status(200).json(interviewFlow);
     } catch (error) {
         if (error instanceof Error) {
             res.status(404).json({ message: 'Position not found', error: error.message });

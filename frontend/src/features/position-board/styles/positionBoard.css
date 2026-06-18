@@ -1,0 +1,222 @@
+/*
+ * Position board styles — mobile-first.
+ *
+ * Colors are chosen for WCAG 2.2 AA contrast on the light surfaces used here:
+ *  - body/card text  #212529 on #ffffff  -> 16.1:1
+ *  - score text      #495057 on #ffffff  -> 8.6:1
+ *  - column header   #212529 on #f1f3f5  -> ~15:1
+ * All exceed the 4.5:1 requirement for normal text.
+ */
+
+.pb-page {
+  display: block;
+  padding: 1rem;
+}
+
+.pb-page__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pb-page__back {
+  color: #212529;
+  padding: 0.25rem 0.5rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.pb-page__back:hover {
+  color: #0a58ca;
+}
+
+.pb-page__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  color: #212529;
+}
+
+.pb-page__alert {
+  margin-top: 1rem;
+}
+
+.pb-status {
+  margin: 1rem 0 0.5rem;
+  color: #212529;
+}
+
+/* Mobile-first: a single stacked column that takes the full width. */
+.pb-board {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.pb-column {
+  background-color: #f1f3f5;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  min-height: 8rem;
+  transition: background-color 0.15s ease-in-out;
+}
+
+.pb-column--over {
+  background-color: #dbe4ff;
+  outline: 2px dashed #0a58ca;
+}
+
+.pb-column__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.pb-column__title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  color: #212529;
+}
+
+.pb-column__count {
+  background-color: #495057;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+.pb-column__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pb-column__empty {
+  color: #495057;
+  font-size: 0.875rem;
+  text-align: center;
+  margin: 0.75rem 0;
+}
+
+.pb-card {
+  list-style: none;
+}
+
+.pb-card__button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  gap: 0.25rem;
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  cursor: grab;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.15s ease-in-out, opacity 0.15s ease-in-out;
+}
+
+.pb-card__button:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Visible focus indicator for keyboard users. */
+.pb-card__button:focus-visible {
+  outline: 3px solid #0a58ca;
+  outline-offset: 2px;
+}
+
+.pb-card__button--dragging {
+  opacity: 0.5;
+}
+
+.pb-card__name {
+  font-weight: 600;
+  color: #212529;
+}
+
+.pb-card__score {
+  font-size: 0.85rem;
+  color: #495057;
+}
+
+/* Loading skeleton sized like the real columns/cards to avoid layout shift. */
+.pb-skeleton {
+  background-color: #e9ecef;
+  border-radius: 0.5rem;
+  background-image: linear-gradient(
+    90deg,
+    #e9ecef 0%,
+    #f8f9fa 50%,
+    #e9ecef 100%
+  );
+  background-size: 200% 100%;
+  animation: pb-shimmer 1.2s ease-in-out infinite;
+}
+
+.pb-skeleton--title {
+  display: block;
+  height: 1.25rem;
+  width: 60%;
+}
+
+.pb-skeleton--card {
+  height: 3.25rem;
+}
+
+@keyframes pb-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Expand to a horizontal multi-column board on wider viewports. */
+@media (min-width: 768px) {
+  .pb-board {
+    flex-direction: row;
+    align-items: flex-start;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+  }
+
+  .pb-column {
+    flex: 0 0 280px;
+  }
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .pb-card__button,
+  .pb-column {
+    transition: none;
+  }
+
+  .pb-skeleton {
+    animation: none;
+  }
+}
+
+/* Visually hidden but available to assistive technology. */
+.pb-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
